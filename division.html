@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>División</title>
+  <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body class="page">
+  <section class="panel">
+    <h2>➗ Juego: División (10 preguntas)</h2>
+    <p class="sub">Divisiones con resultado entero (sin decimales). Cada pregunta vale <b>2 puntos</b>.</p>
+
+    <div class="grid2">
+      <div class="field">
+        <label for="div_name">Nombre del estudiante</label>
+        <input id="div_name" type="text" placeholder="Ej: María Torres" autocomplete="name">
+      </div>
+      <div class="field">
+        <label>Nivel</label>
+        <div class="row2">
+          <select id="div_mode">
+            <option value="div" selected>División</option>
+          </select>
+          <select id="div_level">
+            <option value="easy">Fácil (÷ 1..5)</option>
+            <option value="mid" selected>Medio (÷ 1..10)</option>
+            <option value="hard">Difícil (÷ 2..12)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <h3>📋 Preguntas</h3>
+        <div id="div_quiz" class="quiz"></div>
+        <div class="btnrow" style="margin-top:10px">
+          <button class="btn" type="button" data-action="new" data-game="div">🎲 Nuevo juego</button>
+          <button class="btn ghost" type="button" data-action="reset" data-game="div">Reiniciar respuestas</button>
+          <button class="btn ghost" type="button" data-action="load" data-game="div">Cargar último</button>
+        </div>
+        <p class="hint">Ejemplo: 24 ÷ 6 = 4</p>
+      </div>
+
+      <div class="card">
+        <h3>🏆 Resultado</h3>
+        <div id="div_result" class="result empty">Presiona <b>Calificar</b> cuando termines.</div>
+        <div class="btnrow" style="margin-top:10px">
+          <button class="btn" type="button" data-action="grade" data-game="div">✅ Calificar</button>
+          <button class="btn ghost" type="button" data-action="print" data-game="div">🖨️ Imprimir</button>
+        </div>
+        <div class="mini">
+          <h4>📌 Historial (últimos 5)</h4>
+          <div id="div_history" class="history"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/scripts.js"></script>
+  <script>window.MathPlay.init("div");</script>
+</body>
+</html>

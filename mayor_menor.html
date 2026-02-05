@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mayor / Menor / Igual</title>
+  <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body class="page">
+  <section class="panel">
+    <h2>🔎 Juego: Mayor / Menor / Igual (10 preguntas)</h2>
+    <p class="sub">Elige si el primer número es mayor, menor o igual al segundo. Cada pregunta vale <b>2 puntos</b>.</p>
+
+    <div class="grid2">
+      <div class="field">
+        <label for="cmp_name">Nombre del estudiante</label>
+        <input id="cmp_name" type="text" placeholder="Ej: José Ruiz" autocomplete="name">
+      </div>
+      <div class="field">
+        <label>Nivel</label>
+        <div class="row2">
+          <select id="cmp_mode">
+            <option value="cmp" selected>Comparación</option>
+          </select>
+          <select id="cmp_level">
+            <option value="easy">Fácil (0–10)</option>
+            <option value="mid" selected>Medio (0–20)</option>
+            <option value="hard">Difícil (0–100)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <h3>📋 Preguntas</h3>
+        <div id="cmp_quiz" class="quiz"></div>
+
+        <div class="btnrow" style="margin-top:10px">
+          <button class="btn" type="button" data-action="new" data-game="cmp">🎲 Nuevo juego</button>
+          <button class="btn ghost" type="button" data-action="reset" data-game="cmp">Reiniciar</button>
+          <button class="btn ghost" type="button" data-action="load" data-game="cmp">Cargar último</button>
+        </div>
+
+        <p class="hint">Usa: &gt; (mayor), &lt; (menor), = (igual).</p>
+      </div>
+
+      <div class="card">
+        <h3>🏆 Resultado</h3>
+        <div id="cmp_result" class="result empty">Presiona <b>Calificar</b> cuando termines.</div>
+        <div class="btnrow" style="margin-top:10px">
+          <button class="btn" type="button" data-action="grade" data-game="cmp">✅ Calificar</button>
+          <button class="btn ghost" type="button" data-action="print" data-game="cmp">🖨️ Imprimir</button>
+        </div>
+        <div class="mini">
+          <h4>📌 Historial (últimos 5)</h4>
+          <div id="cmp_history" class="history"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/scripts.js"></script>
+  <script>window.MathPlay.init("cmp");</script>
+</body>
+</html>
